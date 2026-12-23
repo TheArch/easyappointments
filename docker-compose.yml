@@ -6,6 +6,9 @@ services:
     working_dir: /var/www/html
     extra_hosts:
       - host.docker.internal:host-gateway
+    environment:
+      # Adresse des Load-Balancers aus .env. Ohne sie zaehlt die Login-Sperre alle Benutzer hinter ihm als einen.
+      - PROXY_IPS=${PROXY_IPS:-}
     volumes:
       - '.:/var/www/html'
       - './docker/php-fpm/php-ini-overrides.ini:/usr/local/etc/php/conf.d/99-overrides.ini'
