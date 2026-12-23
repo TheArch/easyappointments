@@ -1,0 +1,19 @@
+# Hinweisseite, solange der Kalender abgeschaltet ist. Eigenes Projekt, damit es den Kalender nicht beruehrt.
+#   an:   docker compose stop && docker compose -f docker/pause/docker-compose.yml up -d
+#   aus:  docker compose -f docker/pause/docker-compose.yml down && docker compose start
+name: impfkalender-pause
+
+services:
+  seite:
+    image: 'nginx:stable-alpine'
+    restart: unless-stopped
+    volumes:
+      - '.:/usr/share/nginx/pause:ro'
+      - './nginx.conf:/etc/nginx/conf.d/default.conf:ro'
+    ports:
+      - '80:80'
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
