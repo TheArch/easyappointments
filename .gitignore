@@ -36,3 +36,6 @@ application/config/email.php.prod
 my_changed_files.txt
 pat.txt
 xxx/
+
+/.env
+/docker/php-fpm/*.crt

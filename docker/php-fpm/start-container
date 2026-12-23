@@ -9,11 +9,8 @@ chmod -R 777 storage
 echo "➜ Install Composer Dependencies"
 [[ -d vendor ]] || composer install
 
-echo "➜ Install NPM Dependencies"
-[[ -d node_modules ]] || npm install
-
-echo "➜ Build Project Assets"
-[[ -d assets/vendor ]] || npx gulp compile
+# Die gebauten Assets liegen im Repo; gebaut wird auf dem Entwicklungsrechner (npx gulp compile).
+[[ -d assets/vendor ]] || echo "WARNUNG: assets/vendor fehlt, bitte 'npm install && npx gulp compile' ausfuehren"
 
 echo "➜ Listen To Incoming Requests"
-php-fpm
+exec php-fpm
